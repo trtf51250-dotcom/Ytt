@@ -19,6 +19,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Ekstrak zip
+        run: |
+          for z in *.zip; do unzip -oq "$z"; done
+          rm -f *.zip
+          ls
+
       - name: Pasang JDK 17
         uses: actions/setup-java@v4
         with:
@@ -101,6 +107,12 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+
+      - name: Ekstrak zip
+        run: |
+          for z in *.zip; do unzip -oq "$z"; done
+          rm -f *.zip
+          ls
 
       - name: Pasang Godot dan export template
         run: |
